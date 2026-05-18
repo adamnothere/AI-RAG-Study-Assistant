@@ -6,7 +6,7 @@ from firebase_admin import credentials, firestore, auth
 
 def initialize_pyrebase():
     config = {
-        "apiKey": "AIzaSyBksOTsWgiw_m4jHdsO8tbyyyKQt5RJV74",
+        "apiKey": "YOUR_API_KEY",
         "authDomain": "chatbot-cf669.firebaseapp.com",
         "databaseURL": "https://chatbot-cf669.firebaseio.com",
         "projectId": "chatbot-cf669",
