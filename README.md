@@ -1,7 +1,4 @@
-import base64
-
-# Create a beautiful README.md file content
-readme_content = """# 🫧 Study with Bobble: RAG-Powered Educational Chatbot
+# 🫧 Study with Bobble: RAG-Powered Educational Chatbot
 
 An intelligent, multi-tenant AI study assistant built with **Streamlit** and the **Google Gemini API (`gemini-2.0-flash`)**. This application allows students to upload educational materials (PDFs), run semantic search queries over the text, fallback to an advanced OCR pipeline for scanned documents, translate core learning terms with live phonetic audio playback, and maintain a cross-device persistent chat history.
 
@@ -14,7 +11,7 @@ The application leverages a classic **Retrieval-Augmented Generation (RAG)** lay
 1. **Document Ingestion & Hybrid Parsing**: Standard digital PDFs are processed using `pdfplumber`. If a page yields no digital text (e.g., scanned diagrams, image slides), the system triggers an asynchronous **EasyOCR fallback pipeline** via `pdf2image` byte-arrays.
 2. **Semantic Text Chunking**: Extracted text blocks are normalized (lowercase conversions, whitespace compression) and broken down into logical text segments (up to 500 characters) via `nltk.tokenize.sent_tokenize` to prevent semantic clipping.
 3. **Vector Embeddings**: Text chunks are passed through a lightweight, high-performance bi-encoder model **SentenceTransformers (`all-MiniLM-L6-v2`)** to convert strings into dense 384-dimensional vector spaces.
-4. **Context Retrieval**: User prompts are embedded on-the-fly. The system calculates mathematical **Cosine Similarity** rankings across the vector space to surface the most relevant target passages ($top\\_k=3$) to feed into the Gemini context window.
+4. **Context Retrieval**: User prompts are embedded on-the-fly. The system calculates mathematical **Cosine Similarity** rankings across the vector space to surface the most relevant target passages ($top\_k=3$) to feed into the Gemini context window.
 
 ---
 
@@ -23,8 +20,22 @@ The application leverages a classic **Retrieval-Augmented Generation (RAG)** lay
 * **🔐 Multi-Tenant Authentication**: Integrated secure user signup, session verification, and token management via **Firebase Auth (Pyrebase)**.
 * **📂 Cloud Data Persistence**: User chat logs, custom workspace session keys, and structural histories stream continuously to a **Cloud Firestore NoSQL database** mapped dynamically to the user's secure reference key (`uid`).
 * **🗣️ Multi-Lingual Translation & TTS**: Integrates a structural translation subsystem that maps keywords into target global dialects, parses secondary LLM outputs into plain English phonetic syllables, and compiles native speech using **gTTS (Google Text-to-Speech)**.
-* **🧹 Localized NLP Normalization**: Standardizes colloquial student texting slang, shorthand notation, and regional dialects (e.g., *u* $\\rightarrow$ *you*, *liao* $\\rightarrow$ *already*, *tak* $\\rightarrow$ *not*) using a declarative JSON-mapped preprocessing pipeline (`slang_mapper.json`).
+* **🧹 Localized NLP Normalization**: Standardizes colloquial student texting slang, shorthand notation, and regional dialects (e.g., *u* $\rightarrow$ *you*, *liao* $\rightarrow$ *already*, *tak* $\rightarrow$ *not*) using a declarative JSON-mapped preprocessing pipeline (`slang_mapper.json`).
 
 ---
 
 ## 📂 Project Directory Layout
+
+```text
+/Study-With-Bobble-RAG/
+│
+├── main.py                  # Streamlit Multi-page Web UI, Session Routing, and Core App State
+├── config.py                # Hyperparameters, Visual Avatars, and Target LLM Model Constants
+├── embedding_utils.py       # NLTK Tokenizer, SBERT Vector Generation, Cosine Similarity Sorting
+├── pdf_utils.py             # Dual Ingestion Pipeline (pdfplumber + EasyOCR image arrays)
+├── chat_utils.py            # Session mapping, Title Compilation, and Firestore Document Writes
+├── firebase_utils.py        # Centralized Server Account Initialization (firebase_admin)
+├── pyrebase_utils.py        # Client Auth Forms, Signup Forms, and Firebase OAuth Flows
+├── slang_mapper.json        # Pre-processing lookup map for text token normalization
+├── requirements.txt         # Comprehensive Python library dependency constraints
+└── styles.css               # Embedded frontend component custom styling sheet
