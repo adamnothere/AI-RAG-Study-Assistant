@@ -1,0 +1,6 @@
+1. Please use Microsoft Visual Studio Code (VSC) to run
+2. Create a virtual environment in your command prompt terminal in VSC (follow the following code below)
+	python -m venv venv
+	.\venv\Scripts\activate.bat
+	pip install -r requirements.txt
+	streamlit run main.py

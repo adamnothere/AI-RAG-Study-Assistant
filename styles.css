@@ -1,0 +1,283 @@
+/* modern-chatbot-styles.css */
+
+:root {
+  --primary-color: #4f46e5;
+  --primary-light: #818cf8;
+  --primary-dark: #3730a3;
+  --accent-color: #06b6d4;
+  --text-light: #f8fafc;
+  --text-dark: #0f172a;
+  --bg-dark: #0f172a;
+  --bg-darker: #020617;
+  --bg-sidebar: #1e293b;
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Base App Styling */
+.stApp {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Title and Headings */
+h1, h2, h3 {
+  color: var(--text-light);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Title styling with Bobble Chat and bubble emoji */
+.main-title {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, var(--primary-light), var(--accent-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.title-emoji {
+  font-size: 2.8rem;
+  margin-right: 12px;
+  display: inline-block;
+}
+/* Sidebar customization */
+[data-testid="stSidebar"] {
+  background-color: var(--bg-sidebar);
+  padding: 2rem 1rem;
+}
+
+[data-testid="stSidebar"] h2 {
+  color: var(--text-light);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Upload area styling */
+.upload-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+}
+
+.upload-container:hover {
+  border-color: var(--primary-light);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* File uploader */
+.stFileUploader > label {
+  color: var(--text-light);
+}
+
+.stFileUploader > section {
+  background: transparent;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stFileUploader > section > div {
+  color: var(--text-light);
+}
+
+.stFileUploader [data-testid="stFileUploadDropzone"] {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  color: var(--text-light);
+}
+
+/* Buttons */
+.stButton > button {
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.4rem 0.9rem; /* 🛠 smaller, normal button size */
+  font-weight: 600;
+  transition: var(--transition);
+  text-transform: none; /* 🛠 remove all-uppercase */
+  letter-spacing: 0.02em; /* 🛠 more normal spacing */
+  font-size: 0.9rem; /* 🛠 normal readable text size */
+}
+
+.stButton > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+/* Clear chat history button */
+#clear-chat-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#clear-chat-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Chat container */
+.chat-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  margin-top: 2rem;
+  min-height: 400px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Message bubbles */
+.message-container {
+  display: flex;
+  margin: 1.5rem 0;
+  align-items: flex-start;
+}
+
+.user-message {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 1rem 1.25rem;
+  border-radius: 16px 16px 0 16px;
+  margin-left: auto;
+  max-width: 75%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  line-height: 1.6;
+}
+
+.bot-message {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  padding: 1rem 1.25rem;
+  border-radius: 16px 16px 16px 0;
+  margin-right: auto;
+  max-width: 75%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  line-height: 1.6;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+}
+
+.bot-avatar {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+}
+
+/* Improved Send Button Styling */
+.stChatInput [data-testid="stChatInputSubmitButton"] {
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+  border: none;
+  padding: 0;
+  margin-left: 8px;
+}
+
+.stChatInput [data-testid="stChatInputSubmitButton"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.6);
+}
+
+.stChatInput [data-testid="stChatInputSubmitButton"]:active {
+  transform: translateY(0);
+}
+
+/* Styling the arrow icon inside the button */
+.stChatInput [data-testid="stChatInputSubmitButton"] svg {
+  fill: white;
+  width: 18px;
+  height: 18px;
+}
+
+/* Make sure the input and button are properly aligned */
+.stChatInput > div {
+  display: flex;
+  align-items: center;
+}
+
+.stChatInput > div > div:first-child {
+  flex-grow: 1;
+  margin-right: 8px;
+}
+
+/* PDF icon and title */
+.pdf-title-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.pdf-icon {
+  font-size: 2.5rem;
+  margin-right: 1rem;
+  color: var(--accent-color);
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--primary-light);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .upload-container {
+    padding: 1.5rem;
+  }
+  
+  .chat-container {
+    padding: 1.5rem;
+  }
+  
+  .user-message, .bot-message {
+    max-width: 85%;
+  }
+  
+  .main-title {
+    font-size: 1.75rem;
+  }
+}
